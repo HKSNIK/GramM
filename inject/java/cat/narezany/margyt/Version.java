@@ -17,9 +17,15 @@ final class Version {
 
     private Version() {}
 
+<<<<<<< HEAD
     static final String MOD = "1.0.0";
     /** What the update is called, from VERSION-NAME; empty when it has no name. */
     static final String NAME = "GramM v1.0";
+=======
+    static final String MOD = "2.3.0";
+    /** What the update is called, from VERSION-NAME; empty when it has no name. */
+    static final String NAME = "Epic Style Update";
+>>>>>>> 2d3e18ff6f0aa87bdd89b57a0f4a3a763a241e7e
     static final String TIKTOK = "47.2.41";
     static final boolean TEST = false;
     /** A profiling build (MARGYT_PROFILE=1): the mod's probes write to the log. */

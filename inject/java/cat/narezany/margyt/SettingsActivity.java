@@ -114,7 +114,10 @@ public class SettingsActivity extends Activity {
     private boolean fontOpen;
     private ScrollView page;
     private int settingsGroup;
+<<<<<<< HEAD
     private boolean homeSearchOpen;
+=======
+>>>>>>> 2d3e18ff6f0aa87bdd89b57a0f4a3a763a241e7e
     /** The page open inside a shelf, or null for the shelf's own list of pages. */
     private String settingsPage;
 
@@ -712,6 +715,7 @@ public class SettingsActivity extends Activity {
         }
         Shelf open = shelf(settingsPage);
         if (open != null && open.group != settingsGroup) { settingsPage = null; open = null; }
+<<<<<<< HEAD
         final boolean searching = searchQuery.length() > 0;
         if (settingsGroup != 0 || searching || homeSearchOpen) {
             column.addView(title(settingsGroup == 0 ? (Version.LITE ? "GramM Lite" : "GramM") : open != null ? open.title : groupName(settingsGroup)));
@@ -721,6 +725,17 @@ public class SettingsActivity extends Activity {
         // a search builds every page as if to show it, reads them, and shows what it found instead
         if (settingsGroup == 0 && !searching) {
             column.addView(groupNavigation());
+=======
+        column.addView(title(settingsGroup == 0 ? (Version.LITE ? "GramM Lite" : "GramM") : open != null ? open.title : groupName(settingsGroup)));
+        if(settingsGroup==0 || searchQuery.length()>0)column.addView(searchBox());
+        if (open != null && open.note.length() > 0) { View lead = lead(open.note); lead.setTag(LEAD, Boolean.TRUE); column.addView(lead); }
+        // a search builds every page as if to show it, reads them, and shows what it found instead
+        final boolean searching = searchQuery.length() > 0;
+        if (settingsGroup == 0 && !searching) {
+            column.addView(wrap(linkRow("github", Local.of("Посмотреть исходный код"), Local.of("GitHub • GPL-3.0"), SOURCE_URL)));
+            column.addView(groupNavigation());
+            column.addView(versions());
+>>>>>>> 2d3e18ff6f0aa87bdd89b57a0f4a3a763a241e7e
             showRestartBar();
             restoreScroll(0);
             // the pages are built while this one is looked at, so the first one opened comes at once
@@ -5749,6 +5764,7 @@ public class SettingsActivity extends Activity {
     }
 
     private View groupNavigation() {
+<<<<<<< HEAD
         LinearLayout root = new LinearLayout(this);
         root.setOrientation(LinearLayout.VERTICAL);
 
@@ -6235,6 +6251,78 @@ public class SettingsActivity extends Activity {
         Motion.touch(box);
         box.setOnClickListener(v -> onClick.run());
         return box;
+=======
+        LinearLayout grid = new LinearLayout(this);
+        grid.setOrientation(LinearLayout.VERTICAL);
+        grid.setPadding(edge(), dp(4), edge(), dp(4));
+        String[] icons = {"palette", "group", "play_circle", "tune", "info", "extension", "chat", "flare"};
+        String[] notes = {Local.of("Тема и шрифты"),
+                Local.of("Значки и аккаунт"),
+                Local.of("Лента и видео"),
+                Local.of("Инструменты"),
+                Local.of("О GramM"), Local.of("Плагины"),
+                Local.of("Чаты и серии"), Local.of("Приколюшки")};
+        int[] shelf = Version.LITE ? new int[] {1, 3, 2, 4, 8, 5} : new int[] {1, 2, 3, 7, 4, 6, 8, 5};
+        for (int n = 0; n < shelf.length; n += 2) {
+            LinearLayout rowBox = new LinearLayout(this);
+            rowBox.setOrientation(LinearLayout.HORIZONTAL);
+            LinearLayout.LayoutParams rlp = new LinearLayout.LayoutParams(-1, -2);
+            if (n > 0) rlp.topMargin = dp(8);
+            for (int c = 0; c < 2; c++) {
+                if (n + c >= shelf.length) {
+                    View spacer = new View(this);
+                    rowBox.addView(spacer, new LinearLayout.LayoutParams(0, 1, 1f));
+                    continue;
+                }
+                final int i = shelf[n + c];
+                final int chosen = i;
+                LinearLayout tile = new LinearLayout(this);
+                tile.setOrientation(LinearLayout.VERTICAL);
+                tile.setPadding(dp(14), dp(14), dp(14), dp(14));
+                GradientDrawable bg = new GradientDrawable();
+                bg.setColor(skin.card);
+                bg.setCornerRadius(dp(Design.fluent() ? 10 : 18));
+                bg.setStroke(dp(1), (skin.text & 0x00FFFFFF) | 0x22000000);
+                tile.setBackground(bg);
+
+                tile.addView(icon(icons[i - 1], false, Design.fluent() ? 26 : 30));
+
+                TextView head = label(groupName(i));
+                head.setTextSize(15);
+                head.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
+                LinearLayout.LayoutParams hlp = new LinearLayout.LayoutParams(-1, -2);
+                hlp.topMargin = dp(10);
+                tile.addView(head, hlp);
+
+                TextView sub = detail(notes[i - 1]);
+                sub.setTextSize(12);
+                LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(-1, -2);
+                slp.topMargin = dp(2);
+                tile.addView(sub, slp);
+
+                tile.setContentDescription(groupName(i) + ". " + notes[i - 1]);
+                Motion.touch(tile);
+                tile.setOnClickListener(v -> {
+                    if (navigating) return;
+                    navigating = true;
+                    Motion.navigate(column, 1f, () -> {
+                        settingsGroup = chosen;
+                        settingsPage = null;
+                        page.scrollTo(0, 0);
+                        navigate();
+                        navigating = false;
+                    });
+                });
+
+                LinearLayout.LayoutParams tlp = new LinearLayout.LayoutParams(0, -1, 1f);
+                if (c == 0) tlp.rightMargin = dp(4);
+                else tlp.leftMargin = dp(4);
+                rowBox.addView(tile, tlp);
+            }
+            grid.addView(rowBox, rlp);
+        }
+        return grid;
+>>>>>>> 2d3e18ff6f0aa87bdd89b57a0f4a3a763a241e7e
     }
 
     /**

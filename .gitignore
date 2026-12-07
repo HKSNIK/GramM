@@ -24,3 +24,5 @@ tools/jadx/
 # Margy Helper's provider credential and private chat memory.
 /server/elisart.key
 /server/margyai.db*
+inject/tiktok.apk 
+*.apk 

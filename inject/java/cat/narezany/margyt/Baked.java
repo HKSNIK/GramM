@@ -12,6 +12,7 @@ final class Baked {
 
     private Baked() {}
 
+<<<<<<< HEAD
     static final int ACCENT = 0xFF8E8E93;
 
     static final int[] BAKED = {
@@ -57,4 +58,10 @@ final class Baked {
         0x4CFF1764, 0x4DFE2C55, 0x4DFF4C3A, 0x4DFFD9EF, 0x52FF4C3A, 0x57FE2C55,
         0x66FF2356, 0x7FFE2C55,
     };
+=======
+    static final int ACCENT = 0xFFFE2C55;
+
+    static final int[] BAKED = {};
+    static final int[] FROM = {};
+>>>>>>> 2d3e18ff6f0aa87bdd89b57a0f4a3a763a241e7e
 }

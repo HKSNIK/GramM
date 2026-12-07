@@ -492,7 +492,11 @@ final class SettingsArt {
                 white(gone * 210 / 255);
                 box.set(5 * u, y + 11 * u, 54 * u, y + 11 * u + line);
                 canvas.drawRoundRect(box, line, line, paint);
+<<<<<<< HEAD
                 words(canvas, "♫  GramM — original sound", 5 * u, y + 18.5f * u, 3.8f * u, gone, false, Paint.Align.LEFT);
+=======
+                words(canvas, "♫  Margy — original sound", 5 * u, y + 18.5f * u, 3.8f * u, gone, false, Paint.Align.LEFT);
+>>>>>>> 2d3e18ff6f0aa87bdd89b57a0f4a3a763a241e7e
             }
         }
 

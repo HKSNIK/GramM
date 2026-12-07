@@ -85,6 +85,7 @@ final class UsageStats {
         breakShownForSession = false;
     }
 
+<<<<<<< HEAD
     static int todayMinutes(Context c) {
         if (c == null) return 0;
         try {
@@ -103,6 +104,8 @@ final class UsageStats {
         } catch (Throwable ignored) { return 0; }
     }
 
+=======
+>>>>>>> 2d3e18ff6f0aa87bdd89b57a0f4a3a763a241e7e
     static String summary(Context c) {
         if (c == null) return "0 мин";
         try {
